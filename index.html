@@ -86,17 +86,17 @@
       <section class="card">
         <h1>Privacy Policy</h1>
         <p class="meta">
-          App: JumpForge (<code>com.jumpforge.app</code>) · Last updated: 17
-          November 2026
+          App: JumpForge (<code>com.jumpforge.app</code>) · Last updated: 19
+          December 2026
         </p>
 
         <h2>Introduction</h2>
         <p>
           This privacy policy applies to the JumpForge mobile app
-          (&quot;the app&quot;), which estimates jump and sprint metrics from
-          video on your device and optionally records outdoor GNSS speed tracks
-          (JumpForge Plus). We respect user privacy. This policy clearly
-          explains what data the app processes — and what it does not.
+          (&quot;the app&quot;), which estimates jump, sprint, and reaction-time
+          metrics from video on your device and optionally records outdoor GNSS
+          speed tracks (JumpForge Plus). We respect user privacy. This policy
+          clearly explains what data the app processes — and what it does not.
         </p>
 
         <h2>What data the app processes</h2>
@@ -104,7 +104,7 @@
           <strong
             >JumpForge analyzes videos and GNSS tracks on your device. There
             are no JumpForge accounts and no JumpForge server: we do not receive
-            your videos, pose data, location, athlete profiles, or
+            your videos, pose data, audio, location, athlete profiles, or
             results.</strong
           >
           The app contains no advertising and no analytics.
@@ -122,9 +122,20 @@
             deleted when you leave the results or load another clip.
           </li>
           <li>
+            <strong>Microphone audio on standing-start race clips</strong>
+            (starter-pistol or clap onset for a suggested start mark). Kept with
+            the race clip while you review it and deleted with that clip. Jump,
+            sprint-step, and reaction-time recording do not use the microphone.
+          </li>
+          <li>
             <strong>Pose landmarks derived from video</strong> (event detection
             and skeleton overlay). Held in memory during analysis and not
             saved.
+          </li>
+          <li>
+            <strong>Reaction-time go mark</strong> aligning the random go signal
+            with the recorded clip. Stored in a local sidecar next to the clip
+            and deleted with that clip.
           </li>
           <li>
             <strong>Location / GNSS fixes</strong> for the optional outdoor
@@ -134,8 +145,8 @@
             keeps time, distance, speed, and acceleration values only.
           </li>
           <li>
-            <strong>Athlete profiles</strong> (name, sex, height) in a local
-            file.
+            <strong>Athlete profiles</strong> (name, sex, height, optional body
+            mass) in a local file.
           </li>
           <li>
             <strong>Saved session metrics (History)</strong> in a local file,
@@ -152,7 +163,7 @@
           <li>advertising or ad tracking</li>
           <li>analytics or tracking services</li>
           <li>background location tracking</li>
-          <li>upload of videos, analysis results, or GNSS tracks to developer servers</li>
+          <li>upload of videos, audio, analysis results, or GNSS tracks to developer servers</li>
         </ul>
 
         <h2>Permissions</h2>
@@ -165,20 +176,32 @@
             <strong>Location (precise and approximate)</strong> — only for the
             optional outdoor Speed track protocol (Plus). Android offers both
             options in one prompt; Speed track needs precise location.
-            Requested when you open Speed track and used in the foreground
-            while you record a track. Not used for advertising or background
-            tracking.
+            Requested when you open Speed track and used while you record a
+            track. A foreground notification may stay visible so recording can
+            continue if you leave the screen. Not used for advertising or
+            background tracking after you stop.
+          </li>
+          <li>
+            <strong>Microphone</strong> — only for standing-start race timing
+            (10 / 30 / 60 / 100 m), so a starter pistol or clap can suggest the
+            start. Not used for jump, sprint-step, or reaction-time recording.
+            You can deny it and still mark the start by hand. Audio stays on
+            the device with the clip.
+          </li>
+          <li>
+            <strong>Notifications</strong> — optional. Used for a foreground
+            notification while analysis or Speed track is running, so the work
+            can continue if you leave the app.
           </li>
           <li>
             <strong>Internet and network state</strong> — declared for Google
             Play Billing. JumpForge&apos;s own code makes no network requests
-            and does not upload videos, analysis results, or GNSS tracks.
+            and does not upload videos, analysis results, audio, or GNSS tracks.
           </li>
           <li>
             <strong>Other permissions</strong> added by the Google libraries
             (Play Billing, wake lock) do not give access to personal data.
           </li>
-          <li>No microphone permission is requested for recording.</li>
         </ul>
 
         <h2 id="google-components">Google components</h2>
@@ -215,8 +238,8 @@
         <h2>Cloud backup</h2>
         <p>
           Android cloud backup of captures, imports, and the local History file
-          is disabled in the app. Your training videos, GNSS History rows, and
-          History file are intended to remain on the device unless you
+          is disabled in the app. Your training videos, race audio, GNSS History
+          rows, and History file are intended to remain on the device unless you
           deliberately share an export.
         </p>
 
@@ -248,7 +271,8 @@
 
         <h2>Data retention and deletion</h2>
         <p>
-          Videos are deleted when you leave the results or load another clip.
+          Videos, race audio, and reaction-time go marks are deleted when you
+          leave the results or load another clip.
           If the app is closed in the middle of an analysis, a clip can remain
           in app storage until you clear app storage or uninstall. Athlete
           profiles and History stay on your device until you delete
